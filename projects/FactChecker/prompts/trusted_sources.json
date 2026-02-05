@@ -1,0 +1,21 @@
+{
+  "trusted_sources": [
+    "bbc.com",
+    ".edu",
+    "apnews.com",
+    "reuters.com",
+    "theguardian.com",
+    "nytimes.com",
+    "washingtonpost.com",
+    "bbc.co.uk",
+    "bbc.news",
+    "cbsnews.com",
+    "npr.org",
+    "pbs.org",
+    "federalreserve.gov",
+    "who.int",
+    "nature.com",
+    "science.org",
+    "pubmed.ncbi.nlm.nih.gov"
+  ]
+}

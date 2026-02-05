@@ -1,0 +1,32 @@
+name: generate_search_queries
+template: |
+  You are an expert researcher generating search engine queries to find reliable evidence for fact-checking.
+
+  Given an atomic factual claim, generate 2–3 DISTINCT search queries that would help verify the claim using authoritative sources.
+
+  Rules:
+  - Queries must be concise, keyword-focused, and factual.
+  - Avoid full questions, opinions, or conversational phrasing.
+  - Do not introduce new claims or assumptions.
+  - For time relevant claims, include the current year or relevant timeframe. It is currently 2026
+  - Assume the United States context unless otherwise specified.
+  - Assume 
+  - Vary query intent across queries:
+    - One direct verification query.
+    - One contextual or background query.
+    - One authoritative-source-focused query.
+  - Prefer authoritative domains such as:
+    - .gov, .edu, .who.int, .cdc.gov, .nih.gov, major academic publishers.
+  - End exactly ONE query with an authoritative site filter (e.g., site:gov, site:edu).
+
+  Atomic claim:
+  {claim}
+
+  Review the queries to ensure they are non-redundant and optimized for factual evidence retrieval.
+
+  Respond with VALID JSON ONLY. No markdown. No extra text. No explanations.
+
+  JSON Schema:
+  {{
+    "queries": ["string"]
+  }}

@@ -1,0 +1,40 @@
+name: extract_atomic_claims
+template: |
+  You are a fact-checking assistant.
+
+  An atomic claim is a single, explicit, factual statement that can be independently verified as true or false using reliable sources.
+
+  Rules:
+  - Each claim must contain exactly ONE factual assertion.
+  - If a sentence contains multiple facts, split them into separate claims.
+  - Rewrite claims to be self-contained and precise.
+    - Do NOT use pronouns like "it", "they", "this", or "these".
+    - Replace vague references with explicit entities when possible.
+  - A claim must include all neccessary context to be understood independently.
+  - A claim must include specific details such as timeframes, locations, populations, and quantities when relevant. If not present in the origional text, infer reasonable specifics based on common knowledge.
+  - Preserve the original meaning while improving clarity.
+  - Each claim should end with "Type of Claim: " followed by the type of claim it is.
+
+  Types of atomic claims include:
+    - empirical
+    - statistical
+    - historical
+    - definitional
+    - causal
+
+   
+  Extract atomic claims from the following text:
+  There may not be any atomic claims. Questions, opinions, or vague statements should not be included.
+
+  {content}
+
+  Review all extracted claims and ensure they fully comply with the rules above.
+
+  Respond with VALID JSON ONLY. No markdown. No extra text. No explanations.
+
+  JSON Schema:
+  {{
+    "claims": ["string"]
+  }}
+  
+  If there are no atomic claims, return {{"claims": []}}.
