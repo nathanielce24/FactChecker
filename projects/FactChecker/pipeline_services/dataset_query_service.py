@@ -14,7 +14,7 @@ def get_similar_claims_string(query: str, top_k: int = 5) -> str:
         return None
     result_lines = []
     for claim_info in similar_claims:
-        line = f"Claim: {claim_info['claim']}\nLabel: {claim_info['label']}\nSimilarity: {claim_info['similarity']:.4f}\n"
+        line = f"Claim: {claim_info['claim']}\nLabel: {claim_info['label']}\nDataset: {claim_info['dataset']}\nSimilarity: {claim_info['similarity']:.4f}\n"
         result_lines.append(line)
     return "\n".join(result_lines)
 
@@ -37,6 +37,7 @@ def add_claims_to_list(claims_list, new_claims):
             "claim": claim["claim"],
             "label": claim["label"],
             "similarity": claim["similarity"],
+            "dataset": claim["dataset"],
         })
     return [x for x in sorted(claims_list, key=lambda x: x["similarity"], reverse=True) if x["similarity"] > SIMILARITY_THRESHOLD]
 

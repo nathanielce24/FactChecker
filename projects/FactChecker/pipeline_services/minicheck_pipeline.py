@@ -65,7 +65,8 @@ class MiniCheckPipeline(BasePipeline):
                 all_claims.append({
                     "claim": c["claim"],
                     "label": c["label"],
-                    "similarity": c["similarity"]
+                    "similarity": c["similarity"],
+                    "dataset": c["dataset"]
                 })
         
         # Sort by similarity and filter by threshold
@@ -84,12 +85,13 @@ class MiniCheckPipeline(BasePipeline):
             else:
                 assessment = 'mixed'
             
+            dataset_name = claim_info.get('dataset', 'Unknown')
             evidence = {
                 'assessment': assessment,
                 'confidence': int(claim_info['similarity'] * 100),
-                'rationale': f"Dataset contains verified claim '{claim_info['claim']}' with label '{claim_info['label']}' (similarity: {claim_info['similarity']:.2%})",
+                'rationale': f"{dataset_name} dataset contains verified claim '{claim_info['claim']}' with label '{claim_info['label']}' (similarity: {claim_info['similarity']:.2%})",
                 'key_quote': None,
-                'source_url': f"dataset:similarity={claim_info['similarity']:.4f}"
+                'source_url': f"dataset:{dataset_name}:similarity={claim_info['similarity']:.4f}"
             }
             evidence_list.append(evidence)
         

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>FactChecker</h1>
+    
+    <div class="input-section">
+      <textarea id="claim-input" placeholder="Paste text to fact-check..."></textarea>
+      
+      <div class="button-group">
+        <button id="check-btn">Check Facts</button>
+        <button id="check-selection-btn">From Selection</button>
+      </div>
+    </div>
+
+    <div class="pipeline-select">
+      <label for="pipeline">Pipeline</label>
+      <select id="pipeline">
+        <option value="gemini">Gemini</option>
+        <option value="minicheck">MiniCheck</option>
+      </select>
+    </div>
+
+    <div id="loading" class="hidden">
+      <div class="spinner"></div>
+      <p>Analyzing claims...</p>
+    </div>
+
+    <div id="results" class="hidden">
+      <h2>Results</h2>
+      <div id="results-content"></div>
+    </div>
+
+    <div id="error" class="hidden">
+      <p class="error-text"></p>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

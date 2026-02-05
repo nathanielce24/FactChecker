@@ -24,11 +24,12 @@ template: |
 
    
   Extract atomic claims from the following text:
-  There may not be any atomic claims. Questions, opinions, or vague statements should not be included.
-
+  If there are no atomic claims, infer the most likely from the text. 
   {content}
 
   Review all extracted claims and ensure they fully comply with the rules above.
+
+  ALWAYS RETURN A CLAIM. INFER THE MOST LIKELY
 
   Respond with VALID JSON ONLY. No markdown. No extra text. No explanations.
 
@@ -37,4 +38,3 @@ template: |
     "claims": ["string"]
   }}
   
-  If there are no atomic claims, return {{"claims": []}}.

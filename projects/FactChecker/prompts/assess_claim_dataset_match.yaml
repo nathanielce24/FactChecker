@@ -14,7 +14,7 @@ template: |
   For your response:
     - assessment must be one of: supports, contradicts, mixed, irrelevant. Use the label from the dataset claim if it matches the given claim.
     - confidence will be 100, because the dataset is trusted.
-    - rationale must explain that the dataset contains the claim and its label, which is the most reliable source.
+    - rationale must explain that the dataset contains the claim and its label, and must explicitly name which dataset (FEVER, LIAR, or SciFact) the claim came from.
     - key_quote must be null.
   
   

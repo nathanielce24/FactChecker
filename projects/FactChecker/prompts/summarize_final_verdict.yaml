@@ -26,7 +26,7 @@ template: |
   - If all assessments are low-confidence or irrelevant, return "insufficient_evidence".
 
   For the summary:
-  - Excplicitly mention if a claim is contained within one of our trusted datasets. 
+  - If a claim is contained within one of our trusted datasets (FEVER, LIAR, or SciFact), explicitly name the dataset in the summary.
   - Do not mention irrelevant evidence in the verdict.
   - Write 3–4 concise sentences.
   - Describe the overall evidence pattern, not individual sources.
