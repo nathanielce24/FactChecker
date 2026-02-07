@@ -4,6 +4,6 @@ Actually is an in browser multi-layer, multi-agent AI powered fact checking serv
 
 <img width="1595" height="1605" alt="Blank board" src="https://github.com/user-attachments/assets/abb86187-a04d-4aad-80a9-25c67d5cc3a5" />
 
-<img width="554" height="794" alt="ExampleImg" src="https://github.com/user-attachments/assets/ba8ee5d3-1b09-457d-948a-7a03c1491760" />
+
 
 
